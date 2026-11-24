@@ -1,3 +1,4 @@
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -31,6 +32,14 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+}
+
+dependencies {
+    // Google Tink - annotations
+    implementation("com.google.errorprone:error_prone_annotations:2.36.0")
+
+    // Java annotations
+    implementation("com.google.code.findbugs:jsr305:3.0.2")
 }
 
 flutter {
