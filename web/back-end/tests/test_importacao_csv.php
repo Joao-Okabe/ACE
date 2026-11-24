@@ -31,6 +31,16 @@ try {
 
     file_put_contents(
         $arquivo,
+        "nome;email;ra;data_nascimento\n"
+        . "\"Ana\nMaria\";ana@example.com;00123;2010-04-17\n"
+        . "João;j@exemplo.com;00124;2010-04-18\n"
+    );
+    $multilinha = ImportacaoCsvService::parseCsv($arquivo, 'alunos');
+    assertImportacao($multilinha[0]['linha'] === 2, 'A primeira linha de dados deve começar na linha física 2.');
+    assertImportacao($multilinha[1]['linha'] === 4, 'A numeração deve contar quebras dentro de campos CSV entre aspas.');
+
+    file_put_contents(
+        $arquivo,
         "nome;categoria administrativa;telefone\n"
         . "Escola Exemplo;Municipal;(13) 3426-1234\n"
     );

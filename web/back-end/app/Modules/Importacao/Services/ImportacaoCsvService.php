@@ -79,10 +79,17 @@ class ImportacaoCsvService
             $numeroLinha = 1;
             while (($valores = fgetcsv($arquivo, 0, $delimitador, '"', '\\')) !== false) {
                 $numeroLinha++;
+                $quebrasLinha = 0;
+                foreach ($valores as $valor) {
+                    if (is_string($valor)) {
+                        $quebrasLinha += preg_match_all('/\r\n|\r|\n/', $valor);
+                    }
+                }
                 if ($valores === [null] || count(array_filter(
                     $valores,
                     static fn ($valor): bool => trim((string) $valor) !== ''
                 )) === 0) {
+                    $numeroLinha += $quebrasLinha;
                     continue;
                 }
 
@@ -110,6 +117,7 @@ class ImportacaoCsvService
                     'dados' => $dados,
                     'erros' => $erros,
                 ];
+                $numeroLinha += $quebrasLinha;
             }
 
             if ($linhas === []) {

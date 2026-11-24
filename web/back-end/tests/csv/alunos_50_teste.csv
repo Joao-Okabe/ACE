@@ -1,0 +1,51 @@
+﻿nome,email,ra,data_nascimento,sexo,telefone,cep
+Ana Maria Silva,aluno01.teste@example.com,TESTE-CSV-001,17/04/2010,F,(13) 99619-2824,11740-000
+Bruno Costa,aluno02.teste@example.com,TESTE-CSV-002,23/09/2011,M,(13) 97102-5506,11740-001
+Beatriz Oliveira,aluno03.teste@example.com,TESTE-CSV-003,05/02/2010,F,(13) 98003-4657,11740-002
+Carlos Eduardo Santos,aluno04.teste@example.com,TESTE-CSV-004,14/11/2009,M,(13) 97571-2679,11740-003
+Camila Rodrigues,aluno05.teste@example.com,TESTE-CSV-005,28/06/2011,F,(13) 99771-9935,11740-004
+Daniel Almeida,aluno06.teste@example.com,TESTE-CSV-006,09/01/2010,M,(13) 97356-7912,11740-005
+Eduarda Ferreira,aluno07.teste@example.com,TESTE-CSV-007,19/08/2009,F,(13) 97130-1488,11740-006
+Felipe Souza,aluno08.teste@example.com,TESTE-CSV-008,30/03/2011,M,(13) 97383-4582,11740-007
+Gabriela Lima,aluno09.teste@example.com,TESTE-CSV-009,12/12/2010,F,(13) 97952-9279,11740-008
+Gustavo Pereira,aluno10.teste@example.com,TESTE-CSV-010,07/07/2009,M,(13) 99465-1434,11740-009
+Helena Martins,aluno11.teste@example.com,TESTE-CSV-011,21/05/2011,F,(13) 99298-4257,11740-010
+Igor Ribeiro,aluno12.teste@example.com,TESTE-CSV-012,16/10/2010,M,(13) 99932-9928,11740-011
+Isabela Carvalho,aluno13.teste@example.com,TESTE-CSV-013,03/04/2009,F,(13) 98718-4611,11740-012
+João Pedro Gomes,aluno14.teste@example.com,TESTE-CSV-014,25/02/2011,M,(13) 98839-5557,11740-013
+Júlia Nascimento,aluno15.teste@example.com,TESTE-CSV-015,11/09/2010,F,(13) 97026-3615,11740-014
+Kaique Barbosa,aluno16.teste@example.com,TESTE-CSV-016,08/01/2009,M,(13) 99859-7924,11740-015
+Larissa Araújo,aluno17.teste@example.com,TESTE-CSV-017,27/07/2011,F,(13) 98393-5552,11740-016
+Lucas Cardoso,aluno18.teste@example.com,TESTE-CSV-018,13/03/2010,M,(13) 97636-4527,11740-017
+Mariana Teixeira,aluno19.teste@example.com,TESTE-CSV-019,06/06/2009,F,(13) 98378-2674,11740-018
+Matheus Correia,aluno20.teste@example.com,TESTE-CSV-020,22/12/2011,M,(13) 97379-7224,11740-019
+Nicole Mendes,aluno21.teste@example.com,TESTE-CSV-021,18/08/2010,F,(13) 97396-6881,11740-020
+Pedro Henrique Lopes,aluno22.teste@example.com,TESTE-CSV-022,04/05/2009,M,(13) 98408-5333,11740-021
+Rafaela Gomes,aluno23.teste@example.com,TESTE-CSV-023,29/01/2011,F,(13) 97177-8527,11740-022
+Rafael Monteiro,aluno24.teste@example.com,TESTE-CSV-024,15/10/2010,M,(13) 99196-3045,11740-023
+Sofia Batista,aluno25.teste@example.com,TESTE-CSV-025,02/02/2009,F,(13) 98550-2291,11740-024
+Thiago Freitas,aluno26.teste@example.com,TESTE-CSV-026,20/06/2011,M,(13) 99261-5803,11740-025
+Valentina Dias,aluno27.teste@example.com,TESTE-CSV-027,10/11/2010,F,(13) 99574-6925,11740-026
+Vinícius Rocha,aluno28.teste@example.com,TESTE-CSV-028,24/04/2009,M,(13) 99364-4150,11740-027
+Yasmin Moreira,aluno29.teste@example.com,TESTE-CSV-029,31/07/2011,F,(13) 99885-2139,11740-028
+Arthur Vieira,aluno30.teste@example.com,TESTE-CSV-030,17/12/2010,M,(13) 97187-4733,11740-029
+Alice Campos,aluno31.teste@example.com,TESTE-CSV-031,09/03/2009,F,(13) 98185-2307,11740-030
+Bernardo Pinto,aluno32.teste@example.com,TESTE-CSV-032,26/08/2011,M,(13) 97953-2654,11740-031
+Clara Gonçalves,aluno33.teste@example.com,TESTE-CSV-033,01/05/2010,F,(13) 98556-5554,11740-032
+Davi Moraes,aluno34.teste@example.com,TESTE-CSV-034,14/09/2009,M,(13) 98857-6977,11740-033
+Emanuelly Castro,aluno35.teste@example.com,TESTE-CSV-035,23/02/2011,F,(13) 97666-7065,11740-034
+Enzo Melo,aluno36.teste@example.com,TESTE-CSV-036,06/10/2010,M,(13) 98455-4432,11740-035
+Fernanda Pires,aluno37.teste@example.com,TESTE-CSV-037,19/01/2009,F,(13) 99745-5374,11740-036
+Henrique Xavier,aluno38.teste@example.com,TESTE-CSV-038,27/05/2011,M,(13) 99874-2169,11740-037
+Lívia Cunha,aluno39.teste@example.com,TESTE-CSV-039,08/12/2010,F,(13) 99495-3803,11740-038
+Miguel Tavares,aluno40.teste@example.com,TESTE-CSV-040,16/04/2009,M,(13) 99187-5010,11740-039
+Manuela Farias,aluno41.teste@example.com,TESTE-CSV-041,03/07/2011,F,(13) 97669-8573,11740-040
+Nicolas Rezende,aluno42.teste@example.com,TESTE-CSV-042,12/02/2010,M,(13) 98554-5422,11740-041
+Olívia Machado,aluno43.teste@example.com,TESTE-CSV-043,28/10/2009,F,(13) 99621-4598,11740-042
+Samuel Azevedo,aluno44.teste@example.com,TESTE-CSV-044,05/06/2011,M,(13) 99804-6313,11740-043
+Luana Peixoto,aluno45.teste@example.com,TESTE-CSV-045,21/03/2010,F,(13) 97229-4752,11740-044
+Vitor Hugo Neves,aluno46.teste@example.com,TESTE-CSV-046,09/08/2009,M,(13) 97131-6168,11740-045
+Melissa Andrade,aluno47.teste@example.com,TESTE-CSV-047,30/11/2011,F,(13) 98643-5386,11740-046
+Caio Dantas,aluno48.teste@example.com,TESTE-CSV-048,18/05/2010,M,(13) 97271-4456,11740-047
+Esther Fonseca,aluno49.teste@example.com,TESTE-CSV-049,07/01/2009,F,(13) 99323-6155,11740-048
+Leonardo Queiroz,aluno50.teste@example.com,TESTE-CSV-050,25/09/2011,M,(13) 97870-9179,11740-049
