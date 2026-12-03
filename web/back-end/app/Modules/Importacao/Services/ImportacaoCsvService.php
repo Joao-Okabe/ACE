@@ -726,13 +726,14 @@ class ImportacaoCsvService
             }
             return;
         }
-        if (!Permissoes::temPapel('ADM') && !Permissoes::temPapel('DIR')) {
-            throw new DomainException('Você não tem permissão para importar alunos.');
-        }
         if ($idEscola === null || $idEscola <= 0) {
             throw new InvalidArgumentException('Informe escola_id para importar alunos.');
         }
-        if (!Permissoes::podeGerenciarEscola($idEscola)) {
+        $ehAdministrador = Permissoes::temPapel('ADM');
+        if (!$ehAdministrador && !Permissoes::temPapel('DIR')) {
+            throw new DomainException('Você não tem permissão para importar alunos.');
+        }
+        if (!$ehAdministrador && !Permissoes::podeGerenciarEscola($idEscola)) {
             throw new DomainException('Você não tem permissão para importar alunos nesta escola.');
         }
         $stmt = $this->pdo->prepare('SELECT 1 FROM escola WHERE cd_escola = :id AND ativa = TRUE');

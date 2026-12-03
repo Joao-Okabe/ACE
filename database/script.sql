@@ -696,7 +696,7 @@ CREATE TABLE estatistica_atleta_partida (
 );
 
 -- ============================================================
--- PENALIDADES E NOTIFICAÇÕES
+-- PENALIDADES
 -- ============================================================
 
 CREATE TABLE tipo_penalidade (
@@ -720,7 +720,6 @@ CREATE TABLE penalidade (
     valor NUMERIC(10,3),
     aplicado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
-
         CONSTRAINT penalidade_partida_ou_competicao_check
             CHECK (cd_competicao IS NOT NULL OR cd_partida IS NOT NULL),
         CONSTRAINT penalidade_partida_time_fkey
@@ -735,10 +734,48 @@ CREATE TABLE penalidade (
 CREATE INDEX idx_penalidade_partida_eventos
         ON penalidade (cd_partida, aplicado_em DESC);
 
+-- ============================================================
+-- NOTIFICAÇÕES E CONVITES 
+-- ============================================================
+
 CREATE TABLE tipo_notificacao (
     cd_tipo_notificacao INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nm_tipo_notificacao VARCHAR(100) NOT NULL UNIQUE,
+    ds_tipo_notificao TEXT
+);
+
+CREATE TABLE notificacao (
+    cd_notificao INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    cd_tipo_notificacao,
+    ds_titulo_notificacao TEXT,
+    dt_envio
+);
+
+CREATE TABLE tipo_convite (
+    cd_tipo_convite INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nm_tipo_convite VARCHAR(100) NOT NULL UNIQUE,
     descricao TEXT
+);
+
+CREATE TABLE convite (
+    cd_convite INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    cd_tipo_convite,
+    cd_remetente,
+    cd_destinatario,
+    ds_titulo_convite,
+    ds_mensagem_convite
+);
+
+-- ============================================================
+-- ACHADOS E PERDIDOS
+-- ============================================================
+
+CREATE TABLE perdido_achado (
+
+);
+
+CREATE TABLE boletim_item_perdido (
+
 );
 
 COMMIT;

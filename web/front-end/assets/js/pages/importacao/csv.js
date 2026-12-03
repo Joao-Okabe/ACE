@@ -1,7 +1,8 @@
-import { authService } from "../../services/authService.js";
 import { importacaoCsvService } from "../../services/importacaoCsvService.js";
+import { obterPapeisUsuario } from "../../utils/permissoesVisuais.js";
 
-const tipo = new URLSearchParams(window.location.search).get("tipo");
+const tipo = document.body.dataset.tipoImportacao
+    || new URLSearchParams(window.location.search).get("tipo");
 const rotasLista = {
     alunos: "/pages/aluno/listar.html",
     escolas: "/pages/escola/listar.html",
@@ -35,6 +36,7 @@ const configuracoes = {
 };
 
 const elementos = {
+    conteudo: document.querySelector("main.content"),
     titulo: document.getElementById("tituloImportacao"),
     descricao: document.getElementById("descricaoImportacao"),
     voltar: document.getElementById("voltarImportacao"),
@@ -206,18 +208,15 @@ async function iniciar() {
     elementos.descricao.textContent = configuracao.descricao;
     elementos.voltar.href = rotasLista[tipo];
     document.title = configuracao.titulo;
-    elementos.campoEscola.hidden = tipo !== "alunos";
-    elementos.escola.disabled = tipo !== "alunos";
 
-    let usuario;
+    let papeis;
     try {
-        usuario = await authService.me();
+        papeis = await obterPapeisUsuario();
     } catch {
         window.location.replace("/pages/usuario/login.html");
         return;
     }
 
-    const papeis = Array.isArray(usuario?.papeis) ? usuario.papeis : [];
     const autorizado = tipo === "escolas"
         ? papeis.includes("ADM")
         : papeis.some((papel) => ["ADM", "DIR"].includes(papel));
@@ -226,10 +225,19 @@ async function iniciar() {
         return;
     }
 
+    elementos.conteudo.hidden = false;
+    elementos.conteudo.style.removeProperty("display");
+
     if (tipo === "alunos") {
         try {
             const escolas = await importacaoCsvService.escolasDisponiveis();
             elementos.escola.replaceChildren();
+            const opcaoInicial = document.createElement("option");
+            opcaoInicial.value = "";
+            opcaoInicial.textContent = "Selecione uma escola";
+            opcaoInicial.selected = true;
+            opcaoInicial.disabled = true;
+            elementos.escola.append(opcaoInicial);
             escolas.forEach((escola) => {
                 const opcao = document.createElement("option");
                 opcao.value = String(escola.cd_escola);
@@ -256,6 +264,11 @@ elementos.formulario.addEventListener("submit", async (evento) => {
     elementos.resultado.hidden = true;
 
     const arquivo = elementos.arquivo.files?.[0];
+    if (tipo === "alunos" && !elementos.escola.value) {
+        mostrarMensagem("Selecione a escola dos alunos.", true);
+        elementos.escola.focus();
+        return;
+    }
     if (!arquivo) {
         mostrarMensagem("Selecione um arquivo CSV.", true);
         return;

@@ -520,6 +520,7 @@ app-lista {
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: 12px;
+    flex-shrink: 0;
 }
 
 /* Mantém os botões alinhados */

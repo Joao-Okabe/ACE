@@ -189,9 +189,10 @@ async function carregarAlunos() {
 
         const papeis = await obterPapeisUsuario();
         const podeCadastrarAluno = papeis.some(papel => ["ADM", "DIR"].includes(papel));
+        const podeImportarCsv = papeis.includes("ADM") || papeis.includes("DIR");
 
         definirVisibilidade(botaoAbrirCadastro, podeCadastrarAluno);
-        definirVisibilidade(linkImportarCsv, podeCadastrarAluno);
+        definirVisibilidade(linkImportarCsv, podeImportarCsv);
 
         const alunos = await alunoService.listar();
 

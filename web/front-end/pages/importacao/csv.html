@@ -14,7 +14,11 @@
             // A página mantém o menu aberto se o armazenamento não estiver disponível.
         }
     </script>
-
+    <script>
+        const tipoImportacao = new URLSearchParams(window.location.search).get("tipo");
+        const destinoImportacao = tipoImportacao === "escolas" ? "escolas" : "alunos";
+        window.location.replace(`/pages/importacao/${destinoImportacao}.html?tipo=${destinoImportacao}`);
+    </script>
 
     <link rel="stylesheet" href="/assets/bootstrap-5.3.8-dist/css/bootstrap-grid.min.css">
     <link rel="stylesheet" href="/assets/css/main.css">
@@ -31,9 +35,9 @@
 <app-bar></app-bar>
 <app-sidebar></app-sidebar>
 
-<main class="content">
+<main class="content" hidden style="display: none !important;">
     <header class="header-visualizar">
-        <a href="/pages/aluno/listar.html" id="botaoVoltarAluno" class="btn-voltar" aria-label="Voltar">
+        <a href="/pages/aluno/listar.html" id="voltarImportacao" class="btn-voltar" aria-label="Voltar">
             <img src="/assets/icons/arrow.svg" alt="">
         </a>
         <div>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/assets/js/utils/preferenciasVisuais.js"></script>
+    <script>
+        try {
+            document.documentElement.classList.toggle(
+                "sidebar-fechada",
+                localStorage.getItem("sidebarFechada") === "true"
+            );
+        } catch {
+            // A página mantém o menu aberto se o armazenamento não estiver disponível.
+        }
+    </script>
+
+    <link rel="stylesheet" href="/assets/bootstrap-5.3.8-dist/css/bootstrap-grid.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/pages/importacao-csv.css">
+    <link rel="stylesheet" href="/assets/css/pages/visualizar.css">
+    <link rel="icon" type="image/png" href="/assets/img/icon.png">
+
+    <title>Importar escolas por CSV</title>
+    <link rel="modulepreload" href="/assets/js/main.js">
+    <link rel="modulepreload" href="/assets/js/pages/importacao/csv.js">
+    <link rel="stylesheet" href="/assets/css/acessibilidade-tema.css">
+</head>
+
+<body data-tipo-importacao="escolas">
+    <app-bar></app-bar>
+    <app-sidebar></app-sidebar>
+
+    <main class="content" hidden style="display: none !important;">
+        <header class="header-visualizar">
+            <a href="/pages/escola/listar.html" id="voltarImportacao" class="btn-voltar" aria-label="Voltar">
+                <img src="/assets/icons/arrow.svg" alt="">
+            </a>
+            <div>
+                <h1 class="form-title" id="tituloImportacao">Importar escolas por CSV</h1>
+            </div>
+        </header>
+
+        <section class="importacao-card" aria-labelledby="tituloImportacao">
+            <p id="descricaoImportacao" class="importacao-descricao"></p>
+
+            <form id="formImportacaoCsv">
+                <div class="importacao-campos">
+                    <div class="campo-form">
+                        <label class="form-label" for="arquivoImportacao">Arquivo CSV (máximo 5 MB)</label>
+                        <div class="importacao-upload">
+                            <input class="importacao-upload-input" id="arquivoImportacao" name="arquivo" type="file"
+                                accept=".csv,text/csv" aria-describedby="arquivoImportacaoAjuda arquivoImportacaoNome"
+                                required>
+                            <label for="arquivoImportacao" class="importacao-upload-area">
+                                <span class="importacao-upload-icone" aria-hidden="true"><img
+                                        src="/assets/icons/upload.svg" alt=""></span>
+                                <span class="importacao-upload-titulo">Selecione um arquivo CSV</span>
+                                <span class="importacao-upload-descricao">Clique para escolher um arquivo do seu
+                                    dispositivo</span>
+                                <span class="importacao-upload-botao">Escolher arquivo</span>
+                                <span class="importacao-upload-ajuda" id="arquivoImportacaoAjuda">Formato .csv • Máximo
+                                    5 MB</span>
+                            </label>
+                            <p class="importacao-upload-nome" id="arquivoImportacaoNome" role="status">Nenhum arquivo
+                                selecionado</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="custom-btn custom-btn-primary" id="analisarImportacao" type="submit">Carregar
+                    prévia</button>
+            </form>
+
+            <p class="importacao-mensagem" id="mensagemImportacao" role="status" aria-live="polite" hidden></p>
+
+            <section id="previaImportacao" class="importacao-previa" aria-label="Prévia do CSV" hidden>
+                <p id="resumoImportacao" class="importacao-resumo"></p>
+                <div class="importacao-tabela-scroll">
+                    <table class="importacao-tabela">
+                        <thead id="cabecalhoImportacao"></thead>
+                        <tbody id="linhasImportacao"></tbody>
+                    </table>
+                </div>
+                <button class="custom-btn custom-btn-primary" id="confirmarImportacao" type="button" disabled>Confirmar
+                    importação</button>
+            </section>
+
+            <section id="resultadoImportacao" class="importacao-resultado" aria-live="polite" hidden>
+                <h2>Importação concluída</h2>
+                <p id="mensagemResultado"></p>
+                <div id="credenciaisImportacao"></div>
+            </section>
+        </section>
+    </main>
+
+    <script type="module" src="/assets/js/main.js"></script>
+    <script type="module" src="/assets/js/pages/importacao/csv.js"></script>
+</body>
+
+</html>
