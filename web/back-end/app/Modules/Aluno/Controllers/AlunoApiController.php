@@ -3,6 +3,7 @@
 class AlunoApiController
 {
     private ?AlunoService $service = null;
+    private ?AlunoAPIService $APIservice = null;
 
     private function service(): AlunoService
     {
@@ -11,6 +12,15 @@ class AlunoApiController
         }
 
         return $this->service;
+    }
+
+    private function APIservice(): AlunoAPIService
+    {
+        if ($this->APIservice === null) {
+            $this->APIservice = new AlunoAPIService();
+        }
+
+        return $this->APIservice;
     }
 
     public function index(): void

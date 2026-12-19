@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "736319041988",
+    "project_id": "ace-bcc82",
+    "storage_bucket": "ace-bcc82.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:736319041988:android:1068c1859c0af6aabbb491",
+        "android_client_info": {
+          "package_name": "com.aether.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2b9xsDXn7C7G3j3jl_yij06adCczg4RY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
